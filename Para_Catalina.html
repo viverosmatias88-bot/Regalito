@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Buenos días 💙</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display",
+                   "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    body {
+      height: 100vh;
+      background: linear-gradient(to top, #a1c4fd, #c2e9fb);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+      text-align: center;
+      color: #fff;
+      padding:
+        env(safe-area-inset-top)
+        env(safe-area-inset-right)
+        env(safe-area-inset-bottom)
+        env(safe-area-inset-left);
+    }
+
+    .container {
+      max-width: 400px;
+      width: 100%;
+      padding: 20px;
+      animation: fadeIn 2s ease;
+      z-index: 2;
+    }
+
+    h1 {
+      font-size: 2.1rem;
+      margin-bottom: 15px;
+      text-shadow: 0 4px 10px rgba(0,0,0,0.15);
+      animation: slideDown 1.5s ease;
+    }
+
+    p {
+      font-size: 1.1rem;
+      line-height: 1.5;
+      margin-bottom: 30px;
+      color: #f0f8ff;
+      opacity: 0;
+      animation: fadeIn 2s ease forwards;
+      animation-delay: 2s;
+    }
+
+    button {
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      color: #3f6fd8;
+      border: none;
+      border-radius: 999px;
+      padding: 15px 24px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.18);
+      transition: transform 0.15s ease;
+      margin-bottom: 10px;
+    }
+
+    button:active {
+      transform: scale(0.94);
+    }
+
+    /* Mensaje música */
+    #mensaje-musica {
+      display: none;
+      margin-top: 10px;
+      font-size: 1rem;
+      color: #f0f8ff;
+      animation: fadeIn 1s ease;
+    }
+
+    /* Modal regalo */
+    .modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.45);
+      display: none;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+      z-index: 10;
+    }
+
+    .modal-content {
+      background: #ffffff;
+      color: #3f6fd8;
+      padding: 25px;
+      border-radius: 22px;
+      max-width: 360px;
+      width: 100%;
+      text-align: center;
+      animation: fadeIn 0.5s ease;
+    }
+
+    .modal-content h2 {
+      font-size: 1.5rem;
+      margin-bottom: 15px;
+    }
+
+    .modal-content p {
+      font-size: 1rem;
+      color: #555;
+      opacity: 1;
+      animation: none;
+      margin-bottom: 20px;
+    }
+
+    .close {
+      background: #a1c4fd;
+      color: #fff;
+      padding: 12px 20px;
+    }
+
+    /* Corazones */
+    .heart {
+      position: absolute;
+      color: rgba(255,255,255,0.75);
+      animation: floatUp linear infinite;
+      pointer-events: none;
+    }
+
+    @keyframes floatUp {
+      from {
+        transform: translateY(100vh);
+        opacity: 1;
+      }
+      to {
+        transform: translateY(-10vh);
+        opacity: 0;
+      }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    @keyframes slideDown {
+      from {
+        opacity: 0;
+        transform: translateY(-40px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="container">
+    <h1>Buenos días ☀️</h1>
+
+    <p>
+      Espero que hoy despiertes tranquila y feliz, la pases muy bien en el mall y en el mc<br><br>
+      💙
+    </p>
+
+    <button onclick="abrirModal()">
+      🎁 Un regalo de mí para ti
+    </button>
+
+    <br>
+
+    <button onclick="reproducirMusica(); mostrarMensajeMusica()">
+      🎶 Música para ti
+    </button>
+
+    <div id="mensaje-musica">
+      Esta canción es para ti, es la primera que me compartiste y pienso en ti cada que la escucho💙
+    </div>
+  </div>
+
+  <!-- Modal -->
+  <div class="modal" id="modal">
+    <div class="modal-content">
+      <h2>Para ti 💙</h2>
+      <p>
+        No importa la distancia (aunque te voy a extrañar) ni la hora,
+        siempre voy a estar para ti.<br>
+        Te quiero mucho ✨
+      </p>
+      <button class="close" onclick="cerrarModal()">Cerrar</button>
+    </div>
+  </div>
+
+  <!-- Música -->
+  <audio id="musica" loop>
+    <source src="Beéle - no tiene sentido (Video Oficial).mp3" type="audio/mpeg">
+    Tu navegador no soporta audio.
+  </audio>
+
+  <script>
+    function abrirModal() {
+      document.getElementById("modal").style.display = "flex";
+    }
+
+    function cerrarModal() {
+      document.getElementById("modal").style.display = "none";
+    }
+
+    function reproducirMusica() {
+      const audio = document.getElementById("musica");
+      audio.volume = 0.4;
+      audio.play();
+    }
+
+    function mostrarMensajeMusica() {
+      document.getElementById("mensaje-musica").style.display = "block";
+    }
+
+    function crearCorazon() {
+      const corazon = document.createElement("div");
+      corazon.classList.add("heart");
+      corazon.innerHTML = "🤍";
+      corazon.style.left = Math.random() * 100 + "vw";
+      corazon.style.fontSize = Math.random() * 14 + 16 + "px";
+      corazon.style.animationDuration = Math.random() * 3 + 4 + "s";
+
+      document.body.appendChild(corazon);
+
+      setTimeout(() => corazon.remove(), 6000);
+    }
+
+    setInterval(crearCorazon, 700);
+  </script>
+
+</body>
+</html>
